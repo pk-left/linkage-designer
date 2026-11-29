@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Four-Bar Linkage Designer</title>
+  <meta name="description" content="Design a four-bar linkage in the browser. Drag the joints, trace coupler curves, check the Grashof type, and plot position, velocity, acceleration and transmission angle." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f172a'/%3E%3Cpath d='M7 24 L11 11 L23 8 L25 24' fill='none' stroke='%23f59e0b' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='7' cy='24' r='2.4' fill='%23e2e8f0'/%3E%3Ccircle cx='25' cy='24' r='2.4' fill='%23e2e8f0'/%3E%3Ccircle cx='11' cy='11' r='2' fill='%232dd4bf'/%3E%3Ccircle cx='23' cy='8' r='2' fill='%23a78bfa'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 24 L11 11 L23 8 L25 24" fill="none" stroke="#f59e0b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="7" cy="24" r="2.4" fill="#e2e8f0"/><circle cx="25" cy="24" r="2.4" fill="#e2e8f0"/><circle cx="11" cy="11" r="2" fill="#2dd4bf"/><circle cx="23" cy="8" r="2" fill="#a78bfa"/></svg>
+      <div>
+        <h1>Four-Bar Linkage Designer</h1>
+        <p>Kinematic analysis in the browser</p>
+      </div>
+    </div>
+    <div class="actions">
+      <button id="play" class="btn primary" title="Play / pause (Space)"><span class="ico">❚❚</span><span class="lbl">Pause</span></button>
+      <label class="select">
+        <span>Preset</span>
+        <select id="preset"></select>
+      </label>
+      <button id="fit" class="btn" title="Fit the mechanism to the view">Fit view</button>
+      <button id="share" class="btn" title="Copy a link to this design">Share link</button>
+      <button id="csv" class="btn" title="Download one full cycle as CSV">Export CSV</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <aside class="panel" id="panel">
+      <section class="card analysis" id="analysis" aria-live="polite"></section>
+      <section class="card">
+        <h2>Links <small>mm</small></h2>
+        <div id="links"></div>
+      </section>
+      <section class="card">
+        <h2>Coupler point P</h2>
+        <div id="coupler"></div>
+      </section>
+      <section class="card">
+        <h2>Motion</h2>
+        <div id="motion"></div>
+        <div class="seg" role="radiogroup" aria-label="Assembly">
+          <button data-branch="1" class="on">Open</button>
+          <button data-branch="-1">Crossed</button>
+        </div>
+      </section>
+      <section class="card">
+        <h2>Display</h2>
+        <div class="toggles" id="toggles"></div>
+      </section>
+    </aside>
+
+    <section class="stage">
+      <canvas id="view"></canvas>
+      <div class="readout" id="readout"></div>
+      <div class="hint">Drag <b class="c-crank">A</b>, <b class="c-rocker">B</b>, <b>O₄</b> or <b class="c-curve">P</b> to change the design<span class="keys"> · <kbd>Space</kbd> play/pause · <kbd>←</kbd><kbd>→</kbd> step</span></div>
+      <div class="warn" id="warn" hidden></div>
+    </section>
+
+    <section class="plots">
+      <figure><figcaption>Link angles <small>deg</small></figcaption><canvas data-plot="angle"></canvas></figure>
+      <figure><figcaption>Angular velocity <small>rad/s</small></figcaption><canvas data-plot="vel"></canvas></figure>
+      <figure><figcaption>Angular acceleration <small>rad/s²</small></figcaption><canvas data-plot="acc"></canvas></figure>
+      <figure><figcaption>Transmission angle μ <small>deg</small></figcaption><canvas data-plot="mu"></canvas></figure>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="kinematics.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
